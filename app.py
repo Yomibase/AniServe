@@ -283,7 +283,7 @@ def fresh_airing(x,now=None):
     if isinstance(a,dict) and a.get("airingAt") is not None:x["nextAiringEpisode"]={**a,"timeUntilAiring":max(0,a["airingAt"]-(now or int(time.time())))}
     return x
 def slim(x,tags=True,description=False,color=False):
-    """The slim list shape (same fields as Miruro's list routes): no description, characters, relations or recommendations, and main studios only. tags=False also leaves out the tags field (collection routes); description=True adds the description (/spotlight, /schedule); color=True keeps coverImage.color even in the strict shape (collection routes)."""
+    """The slim list shape (same fields as Miruro's list routes): no description, characters, relations or recommendations, and main studios only. tags=False also leaves out the tags field (collection routes); description=True adds the description (/spotlight, /schedule); color=True keeps coverImage.color even with compact responses (collection routes)."""
     cover=x.get("coverImage")or{}
     main=x.get("mainStudios")
     if main is None:  # record not refreshed since main studios were stored: animation studios are the closest match
@@ -293,9 +293,9 @@ def slim(x,tags=True,description=False,color=False):
     out["coverImage"]={k:cover[k] for k in (("large","extraLarge","color") if color or not STRICT else ("large","extraLarge")) if k in cover}
     out["studios"]=main
     return ordered(fresh_airing(out))
-# Strict Miruro shape (API_STRICT_MIRURO_SHAPE, default on): every route returns exactly the fields Miruro's live-AniList route returns.
+# Compact responses (API_COMPACT_RESPONSES, default on): every route returns exactly the fields Miruro's live-AniList route returns.
 # Turn it off to keep the richer stored fields (cover colors, isAdult and more on related titles, updatedAt, ...).
-STRICT=os.getenv("API_STRICT_MIRURO_SHAPE","true").strip().lower() in {"1","true","yes","on"}
+STRICT=os.getenv("API_COMPACT_RESPONSES","true").strip().lower() in {"1","true","yes","on"}
 def _pick(d,keys):return {k:d[k] for k in keys if k in d}
 def _node(n,keys,cover):
     if not isinstance(n,dict):return n
@@ -410,7 +410,7 @@ HEALTH_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="health")
 
 def health_debug_sync():
     debug = {"database_connected": bool(catalog.pool), "last_error": catalog.last_error,
-             "config": {"pool_size": catalog.pool_size, "strict_miruro_shape": STRICT, "api_rpm": api_limiter.rpm, "api_window_seconds": api_limiter.window}}
+             "config": {"pool_size": catalog.pool_size, "compact_responses": STRICT, "api_rpm": api_limiter.rpm, "api_window_seconds": api_limiter.window}}
     if catalog.pool:
         with catalog.cursor() as c:
             c.execute("SELECT count(*), max(indexed_at) FROM anilist_catalog")
@@ -576,7 +576,7 @@ async def recommendations(anilist_id:int,response:Response,page:PageQ=1,per_page
     nodes,total,have,complete=await asyncio.to_thread(detail_window,media,"recommendations",*detail_bounds(page,per_page))
     return detail_response(response,page,per_page,total,have,complete,"recommendations",await asyncio.to_thread(finish_recs,nodes,is_adult),bare=True)
 def schedule_item(x,now):
-    """Miruro-compatible schedule entry: slim list fields plus description, next_episode / airingAt / timeUntilAiring (and flat color / banner / synopsis when API_STRICT_MIRURO_SHAPE is off)."""
+    """Miruro-compatible schedule entry: slim list fields plus description, next_episode / airingAt / timeUntilAiring (and flat color / banner / synopsis when API_COMPACT_RESPONSES is off)."""
     a=x.get("nextAiringEpisode")or{};airing=a.get("airingAt")
     item=slim(x,tags=False,description=True,color=True)
     if not STRICT:item.update({"color":(x.get("coverImage")or{}).get("color"),"banner":x.get("bannerImage"),"synopsis":x.get("description")})

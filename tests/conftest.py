@@ -39,7 +39,7 @@ def ids():
 
 @pytest.fixture(scope="session")
 def aniserve(ids):
-    os.environ.update(DATABASE_URL=DSN, API_RATE_LIMIT_RPM="0", API_STRICT_MIRURO_SHAPE="true", APP_ENVIRONMENT="production")
+    os.environ.update(DATABASE_URL=DSN, API_RATE_LIMIT_RPM="0", API_COMPACT_RESPONSES="true", APP_ENVIRONMENT="production")
     sys.modules.pop("app", None)
     return importlib.import_module("app")
 

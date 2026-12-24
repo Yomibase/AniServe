@@ -5,7 +5,7 @@
 It imports the original app.py WITHOUT starting its indexer (no AniList calls, nothing written) and sends the same requests to both apps
 through in-process test clients: every route, every sort, filters, paging edges, adult on/off and 4xx errors, for a sample of titles.
 Status code, body bytes (so field ORDER too), Content-Type and X-Index-Status must match. Needs the original project's dependencies
-(httpx, brotli-asgi, ...) plus httpx for the test client. Run it a second time with API_STRICT_MIRURO_SHAPE=false to cover the other shape.
+(httpx, brotli-asgi, ...) plus httpx for the test client. Run it a second time with API_COMPACT_RESPONSES=false to cover the other shape.
 Exit code 0 = identical. /health and /openapi.json are compared on the parts that exist in both (AniServe has no indexer fields).
 """
 import argparse, importlib.util, itertools, json, os, sys, time
@@ -86,5 +86,5 @@ with TestClient(new.app) as nc:
     # openapi: same routes and parameters; only title may differ
     o1 = oc.get("/openapi.json").json(); o2 = nc.get("/openapi.json").json()
     print("openapi paths equal:", o1["paths"] == o2["paths"], "| components equal:", o1.get("components") == o2.get("components"), "| title:", o1["info"]["title"], "->", o2["info"]["title"])
-print(f"STRICT={new.STRICT} titles={len(IDS)} checked={checked} mismatches={mismatch} status codes={statuses}")
+print(f"COMPACT={new.STRICT} titles={len(IDS)} checked={checked} mismatches={mismatch} status codes={statuses}")
 sys.exit(1 if mismatch else 0)

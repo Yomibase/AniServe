@@ -140,7 +140,7 @@ Copy [`.env.example`](.env.example) to `.env`. Every variable is optional except
 | `API_RATE_LIMIT_RPM` | `120` | Requests per minute for each client IP. `0` disables the limit. |
 | `API_RATE_LIMIT_WINDOW_SECONDS` | `60` | Fixed bucket length. 120 RPM with a 10 s window allows 20 requests per window. |
 | `API_RATE_LIMIT_TRUST_PROXY` | `false` | Use `X-Forwarded-For` for the client IP. Enable **only** behind a trusted reverse proxy, otherwise clients can spoof it. |
-| `API_STRICT_MIRURO_SHAPE` | `true` | `true`: every route returns exactly Miruro's fields. `false`: keep the richer stored fields (cover colours, `isAdult` on related titles, `updatedAt`, ...). |
+| `API_COMPACT_RESPONSES` | `true` | `true`: every route returns exactly Miruro's fields. `false`: keep the richer stored fields (cover colours, `isAdult` on related titles, `updatedAt`, ...). |
 
 Requests under `/assets`, `/favicon.ico` and CORS `OPTIONS` preflights are not counted against the rate limit.
 
@@ -184,7 +184,7 @@ All routes are `GET`. Collections take `page` (default `1`, minimum 1) and `per_
 | Route | Parameters | Notes |
 |---|---|---|
 | `/search` | `query` (required), `page`, `per_page`, `isAdult` | Case-insensitive match on romaji, English and native titles and synonyms. Every word must appear, in any order. |
-| `/suggestions` | `query` (required), `isAdult` | Up to 8 results with `id`, `title`, `title_romaji`, `poster`, `format`, `status`, `year`, `episodes`. With `API_STRICT_MIRURO_SHAPE=false` each result also carries `coverImage`. |
+| `/suggestions` | `query` (required), `isAdult` | Up to 8 results with `id`, `title`, `title_romaji`, `poster`, `format`, `status`, `year`, `episodes`. With `API_COMPACT_RESPONSES=false` each result also carries `coverImage`. |
 | `/filter` | `q`, `genre`, `tag`, `year`, `season`, `format`, `status`, `sort`, `page`, `per_page`, `isAdult` | All filters are optional and combine with AND. |
 | `/multi-search` | same as `/filter` | Identical to `/filter` except `per_page` defaults to `30`. |
 
@@ -250,7 +250,7 @@ All routes are `GET`. Collections take `page` (default `1`, minimum 1) and `per_
 
 Collection items use the slim list shape (no characters, relations or recommendations; main studios only). `/trending`, `/popular`, `/recent` and `/upcoming` leave out `tags`, `/spotlight` and `/schedule` add the `description`, and every collection route keeps `coverImage.color` for tinting cards. `/search`, `/filter` and `/multi-search` keep `tags`. Use `/info/{id}` for the full record.
 
-**`/schedule`**, **`/schedule/today`** and **`/schedule/thisweek`** items include the Miruro list fields plus `description`, `next_episode`, `airingAt` (unix seconds) and `timeUntilAiring` (seconds), With `API_STRICT_MIRURO_SHAPE=false` (the default is `true`) each item also gets the flat fields `color` (cover accent colour), `banner` (banner image URL) and `synopsis` (description).
+**`/schedule`**, **`/schedule/today`** and **`/schedule/thisweek`** items include the Miruro list fields plus `description`, `next_episode`, `airingAt` (unix seconds) and `timeUntilAiring` (seconds), With `API_COMPACT_RESPONSES=false` (the default is `true`) each item also gets the flat fields `color` (cover accent colour), `banner` (banner image URL) and `synopsis` (description).
 
 **Detail routes** return `characters`, `relations` or `recommendations` arrays inside their own envelopes. `/anime/{id}/relations` also returns the show's `id` and `title`.
 

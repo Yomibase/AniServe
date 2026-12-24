@@ -39,7 +39,7 @@
           {
             id: "suggestions", path: "/suggestions",
             summary: "Autocomplete: up to 8 slim results for a search box.",
-            desc: "Returns a <code>suggestions</code> array with <code>id</code>, <code>title</code>, <code>title_romaji</code>, <code>poster</code>, <code>format</code>, <code>status</code>, <code>year</code> and <code>episodes</code>. With <code>API_STRICT_MIRURO_SHAPE=false</code> each result also carries <code>coverImage</code>.",
+            desc: "Returns a <code>suggestions</code> array with <code>id</code>, <code>title</code>, <code>title_romaji</code>, <code>poster</code>, <code>format</code>, <code>status</code>, <code>year</code> and <code>episodes</code>. With <code>API_COMPACT_RESPONSES=false</code> each result also carries <code>coverImage</code>.",
             params: [{ name: "query", type: "string", req: true, desc: "Text typed so far." }, ADULT],
             example: "/suggestions?query=frieren",
           },
@@ -93,7 +93,7 @@
           {
             id: "schedule", path: "/schedule",
             summary: "Upcoming airings, soonest first, with a countdown.",
-            desc: "Lists titles that have a next episode coming up, ordered by air time. Each title appears once, with its next episode. Each item adds <code>description</code>, <code>next_episode</code>, <code>airingAt</code> (unix seconds) and <code>timeUntilAiring</code> (seconds). With <code>API_STRICT_MIRURO_SHAPE=false</code> it also carries the flat fields <code>color</code>, <code>banner</code> and <code>synopsis</code>. It uses the slim list shape.",
+            desc: "Lists titles that have a next episode coming up, ordered by air time. Each title appears once, with its next episode. Each item adds <code>description</code>, <code>next_episode</code>, <code>airingAt</code> (unix seconds) and <code>timeUntilAiring</code> (seconds). With <code>API_COMPACT_RESPONSES=false</code> it also carries the flat fields <code>color</code>, <code>banner</code> and <code>synopsis</code>. It uses the slim list shape.",
             params: [...PAGING, ADULT], example: "/schedule?per_page=10",
           },
           {

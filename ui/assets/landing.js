@@ -169,7 +169,7 @@ API_RATE_LIMIT_WINDOW_SECONDS=60
 API_RATE_LIMIT_TRUST_PROXY=false   # true only behind a trusted proxy
 
 # Response shape
-API_STRICT_MIRURO_SHAPE=true       # false keeps the richer stored fields
+API_COMPACT_RESPONSES=true       # false keeps the richer stored fields
 
 # Same list, with notes, in .env.example` },
   });

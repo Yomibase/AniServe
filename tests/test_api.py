@@ -186,7 +186,7 @@ def test_relations(client, ids):
     assert paged["total"] == len(r["relations"]) and paged["relations"] == r["relations"][:2] and paged["hasNextPage"] is True
 
 
-def test_strict_shape_trims_nested_titles(client, ids):
+def test_compact_responses_trims_nested_titles(client, ids):
     for i in ids:
         nodes = get(client, f"/anime/{i}/recommendations", isAdult="true").json()["recommendations"]
         if nodes: break
@@ -194,7 +194,7 @@ def test_strict_shape_trims_nested_titles(client, ids):
     assert "isAdult" not in nodes[0]["mediaRecommendation"]
 
 
-def test_strict_shape_has_no_cover_colour_on_nested_titles(client, ids):
+def test_compact_responses_has_no_cover_colour_on_nested_titles(client, ids):
     for i in ids[:40]:
         for e in get(client, f"/info/{i}", isAdult="true").json()["relations"]["edges"]:
             assert set(e["node"]["coverImage"]) <= {"large"}
