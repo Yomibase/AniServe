@@ -38,10 +38,8 @@ def P(**kw): return {k: v for k, v in kw.items() if v is not None}
 words = ["shingeki", "Kyojin 12", "the sword", "100%", "_", "\\", "Alt Name", "日本語", "Pure_Wild", "zzzznomatch", "e", "re zero", "  ", "Studio"]
 for q, pg, pp, a in itertools.product(words, [None, 1, 2], [None, 5, 50], A): add("/search", **P(query=q, page=pg, per_page=pp, isAdult=a))
 add("/search"); add("/search", query=""); add("/search", query="a", per_page=0); add("/search", query="a", per_page=51); add("/search", query="a", page=0); add("/search", query="a", page="x")
-for q, a in itertools.product(words + [""], A): add("/suggestions", **P(query=q, isAdult=a))
-add("/suggestions")
 SORTS = [f"{k}_{d}" for k in ("POPULARITY", "SCORE", "TRENDING", "START_DATE", "FAVOURITES", "UPDATED_AT", "ID") for d in ("DESC", "ASC")] + ["popularity_desc", "BOGUS_DESC", "SCORE", "", "ID_UP", "NAME_ASC"]
-for route in ("/filter", "/multi-search"):
+for route in ("/multi-search",):
     for s, a, pg in itertools.product(SORTS, A, [1, 2]): add(route, **P(sort=s, isAdult=a, page=pg, per_page=15))
     for g in (["Action"], ["Action", "Comedy"], ["Hentai"], ["Nope"], ["Drama", "Fantasy", "Romance"]):
         for a in A: add(route, genre=g, **P(isAdult=a))

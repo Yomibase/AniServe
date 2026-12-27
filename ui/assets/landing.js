@@ -77,7 +77,7 @@
   /* two independent columns, so opening one endpoint never shifts the other side */
   const half = Math.ceil(D.groups.length / 2);
   $("#groups").innerHTML = [D.groups.slice(0, half), D.groups.slice(half)].map((col) => '<div class="gcol">' + col.map(renderGroup).join("") + "</div>").join("");
-  /* open the endpoint named in the URL hash, e.g. /#ep-filter */
+  /* open the endpoint named in the URL hash, e.g. /#ep-multi-search */
   function openHash() {
     const el = location.hash && document.getElementById(location.hash.slice(1));
     if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
@@ -176,7 +176,7 @@ API_COMPACT_RESPONSES=true       # false keeps the richer stored fields
 
   /* ── live title count ── */
   const nTitles = $("#n-titles");
-  fetch("/filter?per_page=1&isAdult=true").then((r) => { if (!r.ok) throw 0; return r.json(); })
+  fetch("/multi-search?per_page=1&isAdult=true").then((r) => { if (!r.ok) throw 0; return r.json(); })
     .then((d) => { nTitles.textContent = Number(d.total || 0).toLocaleString(); })
     .catch(() => { nTitles.textContent = "–"; });
 

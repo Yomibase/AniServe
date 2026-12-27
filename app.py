@@ -453,14 +453,9 @@ def PerPage(default,maximum=50):return Annotated[int,Query(ge=1,le=maximum,descr
 # Detail routes (characters / recommendations / relations): leave per_page out and the route returns everything it has in one response.
 OptPerPage=Annotated[int|None,Query(ge=1,le=50,description="Results per page, 1 to 50. Omit it to get every item in one response.")]
 @app.get("/search")
-async def search(query_:str=Query(...,alias="query"),page:PageQ=1,per_page:PerPage(20)=20,is_adult:Adult=False): return await query(search=query_,page=page,n=per_page,adult=is_adult,color=True)
+async def search(query_:str=Query(...,alias="query"),page:PageQ=1,per_page:PerPage(20)=20,is_adult:Adult=False): return await query(search=query_,page=page,n=per_page,adult=is_adult,tags=False,color=True)
 @app.get("/multi-search")
 async def multi_search(q:str|None=Query(None,min_length=1),genre:list[str]|None=Query(None),tag:list[str]|None=Query(None),year:int|None=None,season:str|None=None,format:str|None=None,status:str|None=None,sort:str="POPULARITY_DESC",page:PageQ=1,per_page:PerPage(30)=30,is_adult:Adult=False): return await query(q,genre,tag,year,season,format,status,sort,page,per_page,adult=is_adult,color=True)
-@app.get("/filter")
-async def filter(q:str|None=Query(None,min_length=1),genre:list[str]|None=Query(None),tag:list[str]|None=Query(None),year:int|None=None,season:str|None=None,format:str|None=None,status:str|None=None,sort:str="POPULARITY_DESC",page:PageQ=1,per_page:PerPage(20)=20,is_adult:Adult=False): return await query(q,genre,tag,year,season,format,status,sort,page,per_page,adult=is_adult,color=True)
-@app.get("/suggestions")
-async def suggestions(query_:str=Query(...,alias="query",min_length=1),is_adult:Adult=False):
-    data=await query(search=query_,page=1,n=8,adult=is_adult);return {"suggestions":[{"id":x["id"],"title":(x.get("title")or{}).get("english")or(x.get("title")or{}).get("romaji"),"title_romaji":(x.get("title")or{}).get("romaji"),"poster":(x.get("coverImage")or{}).get("large"),**({} if STRICT else {"coverImage":x.get("coverImage")or{}}),"format":x.get("format"),"status":x.get("status"),"year":(x.get("startDate")or{}).get("year"),"episodes":x.get("episodes")} for x in data["results"]]}
 @app.get("/trending")
 async def trending(page:PageQ=1,per_page:PerPage(20)=20,is_adult:Adult=False):return await query(sort="TRENDING_DESC",page=page,n=per_page,adult=is_adult,tags=False,color=True)
 @app.get("/popular")

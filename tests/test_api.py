@@ -41,18 +41,18 @@ def test_pages_do_not_overlap(client):
 
 
 def test_sorting(client):
-    r = get(client, "/filter", sort="POPULARITY_DESC", per_page=50, isAdult="true").json()["results"]
+    r = get(client, "/multi-search", sort="POPULARITY_DESC", per_page=50, isAdult="true").json()["results"]
     pops = [x["popularity"] for x in r if x["popularity"] is not None]
     assert pops == sorted(pops, reverse=True)
-    r = get(client, "/filter", sort="ID_ASC", per_page=50).json()["results"]
+    r = get(client, "/multi-search", sort="ID_ASC", per_page=50).json()["results"]
     assert [x["id"] for x in r] == sorted(x["id"] for x in r)
-    assert get(client, "/filter", sort="NAME_DESC").status_code == 400
+    assert get(client, "/multi-search", sort="NAME_DESC").status_code == 400
 
 
 def test_filter_combines_with_and(client):
-    body = get(client, "/filter", genre=["Action", "Comedy"], per_page=50).json()
+    body = get(client, "/multi-search", genre=["Action", "Comedy"], per_page=50).json()
     assert all({"Action", "Comedy"} <= set(x["genres"]) for x in body["results"])
-    body = get(client, "/filter", status="releasing", format="tv", per_page=50, isAdult="true").json()
+    body = get(client, "/multi-search", status="releasing", format="tv", per_page=50, isAdult="true").json()
     assert all(x["status"] == "RELEASING" and x["format"] == "TV" for x in body["results"])
 
 
@@ -68,12 +68,6 @@ def test_search_matches_every_word_in_any_order(client, ids):
 def test_search_treats_like_wildcards_literally(client):
     assert get(client, "/search", query="100%", isAdult="true").json()["total"] >= 1
     assert get(client, "/search", query="%", isAdult="true").json()["total"] < get(client, "/search", query="e", isAdult="true").json()["total"]
-
-
-def test_suggestions_shape(client):
-    body = get(client, "/suggestions", query="the", isAdult="true").json()
-    assert list(body) == ["suggestions"] and len(body["suggestions"]) <= 8
-    assert list(body["suggestions"][0]) == ["id", "title", "title_romaji", "poster", "format", "status", "year", "episodes"]
 
 
 def test_spotlight_is_bare_results(client):
@@ -241,7 +235,7 @@ def test_landing_docs_and_static_routes(client):
     assert client.get("/favicon.ico").headers["content-type"] == "image/png"
     spec = client.get("/openapi.json").json()
     assert spec["info"]["title"] == "AniServe"
-    for path in ["/search", "/suggestions", "/filter", "/multi-search", "/trending", "/popular", "/recent", "/upcoming", "/spotlight", "/schedule", "/schedule/today", "/schedule/thisweek", "/genres", "/tags", "/list", "/health",
+    for path in ["/search", "/multi-search", "/trending", "/popular", "/recent", "/upcoming", "/spotlight", "/schedule", "/schedule/today", "/schedule/thisweek", "/genres", "/tags", "/list", "/health",
                  "/info/{anilist_id}", "/anime/{anilist_id}/characters", "/anime/{anilist_id}/relations", "/anime/{anilist_id}/recommendations"]:
         assert path in spec["paths"], path
 
@@ -254,11 +248,16 @@ def test_every_documented_route_exists(client):
         assert client.get(example).status_code in {200, 404}, example  # 404 only for ids a fresh database does not have
 
 
-def test_search_routes_keep_tags_and_cover_colour(client):
-    for path, params in [("/search", {"query": "the"}), ("/filter", {"q": "the"}), ("/multi-search", {"q": "the"})]:
+def test_search_routes_tags_and_cover_colour(client):
+    for path, params, tagged in [("/search", {"query": "the"}, False), ("/multi-search", {"q": "the"}, True)]:
         items = get(client, path, per_page=5, **params).json()["results"]
-        assert items and all("tags" in x and "description" not in x for x in items), path
+        assert items and all(("tags" in x) is tagged and "description" not in x for x in items), path
         assert any("color" in x["coverImage"] for x in items), path
+
+
+def test_removed_routes_are_gone(client):
+    assert client.get("/filter").status_code == 404
+    assert client.get("/suggestions?query=the").status_code == 404
 
 
 def test_spotlight_only_has_titles_with_a_banner(client):

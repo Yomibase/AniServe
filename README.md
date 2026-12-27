@@ -39,7 +39,7 @@ AniServe does **not** fill the database, it only reads it. Restore a dump first,
 
 | Feature | Details |
 |---|---|
-| **Drop-in metadata API** | `/search`, `/filter`, `/multi-search`, `/trending`, `/popular`, `/recent`, `/upcoming`, `/spotlight`, `/schedule`, `/schedule/today`, `/schedule/thisweek`, `/info/:id`, `/anime/:id/*`, `/suggestions`, `/genres`, `/tags`, `/list`. Response shapes match the Eiryui and Miruro API routes. |
+| **Drop-in metadata API** | `/search`, `/multi-search`, `/trending`, `/popular`, `/recent`, `/upcoming`, `/spotlight`, `/schedule`, `/schedule/today`, `/schedule/thisweek`, `/info/:id`, `/anime/:id/*`, `/genres`, `/tags`, `/list`. Response shapes match the Eiryui and Miruro API routes. |
 | **Per-IP rate limit** | Fixed-window limit with JSON `429` responses and `X-RateLimit-*` headers. |
 | **Compression** | Brotli with a gzip fallback. |
 | **Resilient startup** | If the database is not reachable yet, AniServe keeps retrying in the background instead of serving `503` until you restart it. |
@@ -184,11 +184,9 @@ All routes are `GET`. Collections take `page` (default `1`, minimum 1) and `per_
 | Route | Parameters | Notes |
 |---|---|---|
 | `/search` | `query` (required), `page`, `per_page`, `isAdult` | Case-insensitive match on romaji, English and native titles and synonyms. Every word must appear, in any order. |
-| `/suggestions` | `query` (required), `isAdult` | Up to 8 results with `id`, `title`, `title_romaji`, `poster`, `format`, `status`, `year`, `episodes`. With `API_COMPACT_RESPONSES=false` each result also carries `coverImage`. |
-| `/filter` | `q`, `genre`, `tag`, `year`, `season`, `format`, `status`, `sort`, `page`, `per_page`, `isAdult` | All filters are optional and combine with AND. |
-| `/multi-search` | same as `/filter` | Identical to `/filter` except `per_page` defaults to `30`. |
+| `/multi-search` | `q`, `genre`, `tag`, `year`, `season`, `format`, `status`, `sort`, `page`, `per_page`, `isAdult` | All filters are optional and combine with AND. `per_page` defaults to `30`. |
 
-`/filter` details:
+`/multi-search` details:
 
 - `genre` and `tag` can be repeated (`?genre=Action&genre=Comedy`). A title must carry **all** of the values given.
 - `year` is AniList's season year.
@@ -236,7 +234,7 @@ All routes are `GET`. Collections take `page` (default `1`, minimum 1) and `per_
 
 ## Response shapes
 
-**Collections** (`/search`, `/filter`, `/multi-search`, `/trending`, `/popular`, `/recent`, `/upcoming`, `/schedule`, `/schedule/today`, `/schedule/thisweek`):
+**Collections** (`/search`, `/multi-search`, `/trending`, `/popular`, `/recent`, `/upcoming`, `/schedule`, `/schedule/today`, `/schedule/thisweek`):
 
 ```json
 {
@@ -248,7 +246,7 @@ All routes are `GET`. Collections take `page` (default `1`, minimum 1) and `per_
 }
 ```
 
-Collection items use the slim list shape (no characters, relations or recommendations; main studios only). `/trending`, `/popular`, `/recent` and `/upcoming` leave out `tags`, `/spotlight` and `/schedule` add the `description`, and every collection route keeps `coverImage.color` for tinting cards. `/search`, `/filter` and `/multi-search` keep `tags`. Use `/info/{id}` for the full record.
+Collection items use the slim list shape (no characters, relations or recommendations; main studios only). `/trending`, `/popular`, `/recent` and `/upcoming` leave out `tags`, `/spotlight` and `/schedule` add the `description`, and every collection route keeps `coverImage.color` for tinting cards. `/multi-search` keeps `tags`; `/search` leaves them out. Use `/info/{id}` for the full record.
 
 **`/schedule`**, **`/schedule/today`** and **`/schedule/thisweek`** items include the Miruro list fields plus `description`, `next_episode`, `airingAt` (unix seconds) and `timeUntilAiring` (seconds), With `API_COMPACT_RESPONSES=false` (the default is `true`) each item also gets the flat fields `color` (cover accent colour), `banner` (banner image URL) and `synopsis` (description).
 
@@ -276,7 +274,7 @@ An over-limit client receives `429` with `Retry-After`:
 
 | Status | Meaning |
 |---|---|
-| `400` | `/filter` and `/multi-search`: unknown `sort` value. |
+| `400` | `/multi-search`: unknown `sort` value. |
 | `404` | `Anime not found`: the id is not in the database (yet). |
 | `422` | `page` or `per_page` out of range. |
 | `429` | Client rate limit exceeded. |
