@@ -387,7 +387,7 @@ The page loads its fonts from Google Fonts. Offline or behind a blocker, it fall
 
 | Role | Who |
 |---|---|
-| Code and design | **[AziF](https://github.com/az4if)** |
+| Code and design | **[Eiryui](https://github.com/eiryui)** |
 | Database dump | [eiryui/AniList-DB-Dump](https://github.com/eiryui/AniList-DB-Dump) |
 | Anime metadata | [AniList](https://anilist.co) |
 
