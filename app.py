@@ -1,10 +1,10 @@
 """AniServe: a read-only REST API that serves AniList metadata straight from a PostgreSQL database.
 
-AniServe is a read-only PostgreSQL -> JSON service (Eiryui / Miruro-compatible routes and response shapes).
+AniServe is a read-only PostgreSQL -> JSON service (Yomibase / Miruro-compatible routes and response shapes).
 It never talks to AniList and never writes to the database: point DATABASE_URL at a database restored from the AniList database dump
 (or any process that keeps the same tables, see schema.sql) and every route answers from it.
 
-Made by AziF. Released under the MIT License (see LICENSE).
+Made by Yomibase. Released under the MIT License (see LICENSE).
 """
 import asyncio, json, logging, math, os, re, threading, time
 from concurrent.futures import ThreadPoolExecutor
@@ -146,7 +146,7 @@ BASE_DIR = Path(__file__).resolve().parent
 UI_DIR = BASE_DIR / "ui"
 CATALOG_FILE = BASE_DIR / "genres-tags.js"
 def load_catalog():
-    """Genre and tag lists shared with the Eiryui frontend, read from genres-tags.js."""
+    """Genre and tag lists shared with the Yomibase frontend, read from genres-tags.js."""
     src = CATALOG_FILE.read_text(encoding="utf-8")
     def grab(name):
         start = src.index(f"const {name} = ") + len(f"const {name} = ")
@@ -382,7 +382,7 @@ async def query(search=None,genre=None,tag=None,year=None,season=None,format=Non
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 async def landing():
-    """Landing page and endpoint reference (ui/landing.html, designed by AziF)."""
+    """Landing page and endpoint reference (ui/landing.html, designed by Yomibase)."""
     html = await asyncio.to_thread((UI_DIR / "landing.html").read_text, encoding="utf-8")
     # Version the asset URLs by file mtime so browsers never keep a stale landing.js/css.
     for name in ("landing.js", "landing.css", "endpoints.js", "scene.js"):

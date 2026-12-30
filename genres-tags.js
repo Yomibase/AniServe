@@ -1,4 +1,4 @@
-// Shared catalog data for the Miruro API. Keep this in sync with the Eiryui frontend.
+// Shared catalog data for the Miruro API. Keep this in sync with the Yomibase frontend.
 const GENRES = [
   "Action",
   "Adventure",

@@ -14,7 +14,7 @@
 
 [Demo](#demo) · [Quickstart](#quickstart) · [Docker](#docker) · [Configuration](#configuration) · [The database](#the-database) · [Endpoints](#endpoint-reference) · [Testing](#testing) · [Troubleshooting](#troubleshooting)
 
-**Made by [Eiryui](https://github.com/eiryui)**
+**Made by [Yomibase](https://github.com/Yomibase)**
 
 </div>
 
@@ -30,7 +30,7 @@ PostgreSQL (anilist_catalog, ...)  ──▶  AniServe  ──▶  your frontend
         └── restored from the AniList database dump (see "Get the database" below)
 ```
 
-- **Same output.** Routes and response shapes match the Eiryui and Miruro API, so existing frontends keep working.
+- **Same output.** Routes and response shapes match the Yomibase and Miruro API, so existing frontends keep working.
 - **Read-only.** Every database session is opened read-only, so AniServe cannot create, change or delete a row. A read replica or a read-only role is enough.
 - **No crawler.** It never calls AniList: no GraphQL client, no request budget, no background jobs, no advisory lock. You can run as many copies as you like.
 - **Nothing to migrate.** It reads the tables from the database dump as they are. No schema changes.
@@ -39,7 +39,7 @@ AniServe does **not** fill the database, it only reads it. Restore a dump first,
 
 | Feature | Details |
 |---|---|
-| **Drop-in metadata API** | `/search`, `/multi-search`, `/trending`, `/popular`, `/recent`, `/upcoming`, `/spotlight`, `/schedule`, `/schedule/today`, `/schedule/thisweek`, `/info/:id`, `/anime/:id/*`, `/genres`, `/tags`, `/list`. Response shapes match the Eiryui and Miruro API routes. |
+| **Drop-in metadata API** | `/search`, `/multi-search`, `/trending`, `/popular`, `/recent`, `/upcoming`, `/spotlight`, `/schedule`, `/schedule/today`, `/schedule/thisweek`, `/info/:id`, `/anime/:id/*`, `/genres`, `/tags`, `/list`. Response shapes match the Yomibase and Miruro API routes. |
 | **Per-IP rate limit** | Fixed-window limit with JSON `429` responses and `X-RateLimit-*` headers. |
 | **Compression** | Brotli with a gzip fallback. |
 | **Resilient startup** | If the database is not reachable yet, AniServe keeps retrying in the background instead of serving `503` until you restart it. |
@@ -60,7 +60,7 @@ Try it live: **[ani-serve.vercel.app](https://ani-serve.vercel.app/)**
 
 The latest AniList database dump is published as a GitHub release, rebuilt automatically every Saturday (00:00 UTC):
 
-**<https://github.com/eiryui/AniList-DB-Dump/releases/latest>**
+**<https://github.com/Yomibase/AniList-DB-Dump/releases/latest>**
 
 Each release comes in four formats:
 
@@ -349,7 +349,7 @@ AniServe/
 <details>
 <summary><b>Data routes return <code>503 catalog tables missing</code></b></summary>
 
-The database is reachable but has no `anilist_catalog` table. Restore the [AniList database dump](https://github.com/eiryui/AniList-DB-Dump/releases/latest) into it, or create the tables with `psql "$DATABASE_URL" -f schema.sql` and load your data.
+The database is reachable but has no `anilist_catalog` table. Restore the [AniList database dump](https://github.com/Yomibase/AniList-DB-Dump/releases/latest) into it, or create the tables with `psql "$DATABASE_URL" -f schema.sql` and load your data.
 
 </details>
 
@@ -387,8 +387,8 @@ The page loads its fonts from Google Fonts. Offline or behind a blocker, it fall
 
 | Role | Who |
 |---|---|
-| Code and design | **[Eiryui](https://github.com/eiryui)** |
-| Database dump | [eiryui/AniList-DB-Dump](https://github.com/eiryui/AniList-DB-Dump) |
+| Code and design | **[Yomibase](https://github.com/Yomibase)** |
+| Database dump | [Yomibase/AniList-DB-Dump](https://github.com/Yomibase/AniList-DB-Dump) |
 | Anime metadata | [AniList](https://anilist.co) |
 
 ---

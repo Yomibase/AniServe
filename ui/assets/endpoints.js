@@ -149,7 +149,7 @@
           {
             id: "genres", path: "/genres",
             summary: "The supported genre list.",
-            desc: "Returns <code>{ results: [{ name, isAdult }] }</code>. The list is fixed and shared with the Eiryui frontend (read from <code>genres-tags.js</code>). <code>isAdult</code> is true for Hentai, which is only listed with <code>isAdult=true</code>.",
+            desc: "Returns <code>{ results: [{ name, isAdult }] }</code>. The list is fixed and shared with the Yomibase frontend (read from <code>genres-tags.js</code>). <code>isAdult</code> is true for Hentai, which is only listed with <code>isAdult=true</code>.",
             params: [ADULT],
             example: "/genres",
           },

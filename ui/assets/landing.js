@@ -131,7 +131,7 @@ X-RateLimit-Reset: 23
 { "detail": "catalog database unavailable" }` },
   });
   tabs("#run-code", "#run-pre", {
-    db: { text: `# Rebuilt every Saturday: https://github.com/eiryui/AniList-DB-Dump/releases/latest
+    db: { text: `# Rebuilt every Saturday: https://github.com/Yomibase/AniList-DB-Dump/releases/latest
 # Download the .dump (or .sql) from that release, then restore it into PostgreSQL:
 
 pg_restore --no-owner -d "$DATABASE_URL" anilist-db-dump-<date>.dump

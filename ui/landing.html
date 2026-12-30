@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AniServe: a REST API for your AniList database</title>
-<meta name="description" content="A read-only REST API that serves AniList metadata from your own PostgreSQL database: search, filters, schedules and detail pages as fast local JSON. Made by Eiryui. MIT licensed.">
+<meta name="description" content="A read-only REST API that serves AniList metadata from your own PostgreSQL database: search, filters, schedules and detail pages as fast local JSON. Made by Yomibase. MIT licensed.">
 <meta name="theme-color" content="#08050f">
 <meta property="og:title" content="AniServe {{VERSION}}">
 <meta property="og:description" content="AniList metadata served as JSON from your own PostgreSQL database.">
@@ -83,7 +83,7 @@
       <article class="tile t-wide">
         <svg class="i big"><use href="/assets/icons.svg#i-zap"/></svg>
         <h3>Drop-in metadata API</h3>
-        <p>Routes and response shapes match the AniList endpoints used by Eiryui and the Miruro API, so you point <code>API_BASE</code> at this server and change no frontend code. Reads come straight from your database instead of a rate-limited public API, and the JSON keeps the same shape.</p>
+        <p>Routes and response shapes match the AniList endpoints used by Yomibase and the Miruro API, so you point <code>API_BASE</code> at this server and change no frontend code. Reads come straight from your database instead of a rate-limited public API, and the JSON keeps the same shape.</p>
       </article>
       <article class="tile">
         <svg class="i big"><use href="/assets/icons.svg#i-calendar"/></svg>
@@ -230,7 +230,7 @@
         <svg class="i big"><use href="/assets/icons.svg#i-server"/></svg>
         <h3>Before you start</h3>
         <ul>
-          <li class="ok"><svg class="i"><use href="/assets/icons.svg#i-check"/></svg><span>Restore the <a class="ulink" href="https://github.com/eiryui/AniList-DB-Dump/releases/latest" target="_blank" rel="noopener">latest AniList database dump</a> into any local or remote PostgreSQL. It is rebuilt every Saturday</span></li>
+          <li class="ok"><svg class="i"><use href="/assets/icons.svg#i-check"/></svg><span>Restore the <a class="ulink" href="https://github.com/Yomibase/AniList-DB-Dump/releases/latest" target="_blank" rel="noopener">latest AniList database dump</a> into any local or remote PostgreSQL. It is rebuilt every Saturday</span></li>
           <li class="ok"><svg class="i"><use href="/assets/icons.svg#i-check"/></svg><span>Set <code>DATABASE_URL</code> to that database and start AniServe</span></li>
           <li class="ok"><svg class="i"><use href="/assets/icons.svg#i-check"/></svg><span>An empty or half-filled database is fine: the API serves whatever is stored so far</span></li>
           <li class="ok"><svg class="i"><use href="/assets/icons.svg#i-check"/></svg><span>Set <code>API_RATE_LIMIT_TRUST_PROXY=true</code> only behind a trusted reverse proxy</span></li>
@@ -247,12 +247,12 @@
   <div class="wrap">
     <div class="docs-cta">
       <div>
-        <h2>Made by Eiryui</h2>
+        <h2>Made by Yomibase</h2>
         <p>AniServe is open source under the MIT License. Use it, fork it and ship it, as long as the license notice stays with the code.</p>
       </div>
       <div class="cta">
         <a class="btn btn-primary" href="/license"><svg class="i"><use href="/assets/icons.svg#i-file"/></svg>Read the license</a>
-        <a class="btn" href="https://github.com/eiryui" target="_blank" rel="noopener"><svg class="i"><use href="/assets/icons.svg#i-sparkle"/></svg>Eiryui</a>
+        <a class="btn" href="https://github.com/Yomibase" target="_blank" rel="noopener"><svg class="i"><use href="/assets/icons.svg#i-sparkle"/></svg>Yomibase</a>
       </div>
     </div>
   </div>
@@ -284,12 +284,12 @@
     <div>
       <h4>People</h4>
       <ul>
-        <li><a href="https://github.com/eiryui" target="_blank" rel="noopener"><svg class="i"><use href="/assets/icons.svg#i-sparkle"/></svg>Eiryui, developer and designer</a></li>
+        <li><a href="https://github.com/Yomibase" target="_blank" rel="noopener"><svg class="i"><use href="/assets/icons.svg#i-sparkle"/></svg>Yomibase, developer and designer</a></li>
       </ul>
     </div>
   </div>
   <div class="credit">
-    <span>Made by <a href="https://github.com/Eiryui" target="_blank" rel="noopener">Eiryui</a>. Released under the <a href="/license">MIT License</a>.</span>
+    <span>Made by <a href="https://github.com/Yomibase" target="_blank" rel="noopener">Yomibase</a>. Released under the <a href="/license">MIT License</a>.</span>
     <span>Not affiliated with AniList. Metadata comes from the AniList API.</span>
   </div>
 </footer>
