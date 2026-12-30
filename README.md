@@ -14,7 +14,7 @@
 
 [Demo](#demo) · [Quickstart](#quickstart) · [Docker](#docker) · [Configuration](#configuration) · [The database](#the-database) · [Endpoints](#endpoint-reference) · [Testing](#testing) · [Troubleshooting](#troubleshooting)
 
-**Made by [AziF](https://github.com/az4if)**
+**Made by [Eiryui](https://github.com/eiryui)**
 
 </div>
 
